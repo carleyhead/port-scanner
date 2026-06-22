@@ -39,6 +39,4 @@ for port in range(1, 101):
 
 print("Scan complete.")
 
-git init
-git add .
-git commit -m "Initial port scanner"
+

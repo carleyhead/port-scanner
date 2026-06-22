@@ -1,6 +1,15 @@
 import socket
 from concurrent.futures import ThreadPoolExecutor
 
+common_ports = {
+    22: "SSH",
+    80: "HTTP",
+    443: "HTTPS",
+    21: "FTP",
+    25: "SMTP",
+    53: "DNS"
+}
+
 def scan_port(ip, port):
     try: 
         sock= socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -21,7 +30,11 @@ def scan_ports(ip, start_port, end_port):
                 open_ports.append(result)
     return open_ports
 
-target_ip= "127.0.0.1"
+target_ip= "45.33.32.156"
 open_ports = scan_ports(target_ip, 1, 1024)
-print(f"Open ports: {open_ports}")
+#print(f"Open ports: {open_ports}")
+
+for port in open_ports:
+    service = common_ports.get(port, "Unknown")
+    print(f"[OPEN] Port {port} ({service})")
 

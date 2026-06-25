@@ -66,3 +66,4 @@ for port, banner in open_ports:
     print(f"[OPEN] Port {port} ({service})")
     print(f"  Banner: {banner}\n")
 print("Scan complete. bla bla bla")
+print ("Adding more things to report")

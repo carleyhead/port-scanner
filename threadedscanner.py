@@ -51,6 +51,7 @@ def scan_ports(ip, start_port, end_port):
     return open_ports
 
 target_ip= input("Enter IP or domain: ")
+print ("Scanning..")
 try:
     target_ip = socket.gethostbyname(target_ip)
     
@@ -64,4 +65,4 @@ for port, banner in open_ports:
     service = common_ports.get(port, "Unknown")
     print(f"[OPEN] Port {port} ({service})")
     print(f"  Banner: {banner}\n")
-
+print("Scan complete. bla bla bla")
